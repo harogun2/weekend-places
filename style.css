@@ -1,0 +1,17 @@
+:root { --main: #1d6fd8; --main-dark: #1452a3; --bg: #f4f8fd; --text: #1c2430; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; background: var(--bg); color: var(--text); }
+header { background: var(--main); color: #fff; padding: 32px 20px 24px; text-align: center; }
+h1 { margin: 0 0 6px; font-size: 1.8rem; }
+.lead { margin: 0; opacity: .9; }
+main { max-width: 900px; margin: 0 auto; padding: 20px; }
+#regions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+#regions button { border: 1px solid var(--main); background: #fff; color: var(--main); border-radius: 999px; padding: 8px 16px; font-size: 1rem; cursor: pointer; }
+#regions button[aria-pressed="true"] { background: var(--main); color: #fff; }
+#cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.card { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.card h2 { margin: 0 0 6px; font-size: 1.15rem; }
+.kind { display: inline-block; font-size: .8rem; color: var(--main-dark); background: #e3eefc; border-radius: 6px; padding: 2px 8px; }
+.card p { margin: 8px 0; }
+.card a { font-size: .85rem; color: var(--main-dark); }
+.empty { color: #66707d; }
