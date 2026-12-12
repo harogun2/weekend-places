@@ -187,6 +187,8 @@ h2 { font-size: 30px; line-height: 1.25; margin: 48px 0 4px; font-weight: 900; }
 .guide thead th { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--cyan); }
 .guide tbody tr:last-child td, .guide tbody tr:last-child th { border-bottom: 0; }
 .guide .lvname { display: block; font-weight: 800; }
+/* 첫 열(레벨 이름)과 별 열은 낱말이 끊기지 않게 한 줄로 둔다 */
+.guide tbody th, .guide td:nth-child(2) { white-space: nowrap; }
 
 /* G 바닥글 */
 .site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 15px; }
@@ -209,6 +211,7 @@ h2 { font-size: 30px; line-height: 1.25; margin: 48px 0 4px; font-weight: 900; }
   .city h2 { font-size: 32px; }
   .facts { grid-template-columns: 1fr; }
   h2 { font-size: 26px; }
+  .guide th, .guide td { padding: 10px 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
