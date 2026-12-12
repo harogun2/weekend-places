@@ -1,0 +1,21 @@
+name: check-data
+
+# PR 을 올리거나 main 에 합칠 때마다 data/places.json 을 검사한다.
+# 읽기만 한다. 비밀값을 쓰지 않고 배포도 하지 않는다(배포는 Pages 가 main 을 게시).
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      # ubuntu-latest 에는 python3 가 들어 있어 따로 설치하지 않는다.
+      - name: 데이터 검사
+        run: python3 scripts/check_data.py
