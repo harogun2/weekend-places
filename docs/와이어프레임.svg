@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 820" font-family="-apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">주말 어디갈까 와이어프레임</title>
+  <desc id="d">휴대폰 화면과 넓은 화면의 영역 배치. 머리글, 지역 버튼 줄, 결과 제목, 장소 카드, 바닥글 순서로 놓인다.</desc>
+  <style>
+    .frame{fill:#fff;stroke:#333;stroke-width:2}
+    .box{fill:#eef1f5;stroke:#8a94a3;stroke-width:1.5}
+    .dark{fill:#d5dbe4;stroke:#8a94a3;stroke-width:1.5}
+    .pill{fill:#fff;stroke:#555;stroke-width:1.5}
+    .on{fill:#555;stroke:#555}
+    .lab{font-size:13px;fill:#222}
+    .sm{font-size:11px;fill:#444}
+    .id{font-size:12px;font-weight:700;fill:#c0392b}
+    .cap{font-size:16px;font-weight:700;fill:#111}
+  </style>
+
+  <!-- 휴대폰 -->
+  <text x="40" y="34" class="cap">휴대폰 (폭 360-767px)</text>
+  <rect x="40" y="50" width="360" height="740" rx="18" class="frame"/>
+  <rect x="56" y="66" width="328" height="20" class="box"/><text x="64" y="80" class="sm">본문으로 건너뛰기 (초점 받을 때만 보임)</text>
+  <text x="44" y="82" class="id">A</text>
+  <rect x="56" y="94" width="328" height="96" class="dark"/>
+  <text x="72" y="130" class="lab">주말 어디갈까 (h1)</text>
+  <text x="72" y="156" class="sm">이번 주말, 어디 갈지 고민될 때</text>
+  <text x="44" y="110" class="id">B</text>
+  <rect x="56" y="198" width="328" height="64" class="box"/>
+  <text x="44" y="214" class="id">C</text>
+  <text x="64" y="214" class="sm">지역 고르기 (넘치면 줄 바꿈, 휴대폰에서는 붙이지 않음)</text>
+  <rect x="64" y="222" width="64" height="32" rx="16" class="on"/><text x="74" y="243" class="sm" fill="#fff" style="fill:#fff">✓ 서울</text>
+  <rect x="134" y="222" width="56" height="32" rx="16" class="pill"/><text x="146" y="243" class="sm">부산</text>
+  <rect x="196" y="222" width="56" height="32" rx="16" class="pill"/><text x="208" y="243" class="sm">강릉</text>
+  <rect x="258" y="222" width="118" height="32" rx="16" class="pill"/><text x="268" y="243" class="sm">경상북도 안동시</text>
+  <text x="44" y="290" class="id">D</text>
+  <text x="64" y="292" class="lab">서울 여행지 5곳 (h2, 바뀌면 읽어 줌)</text>
+  <text x="44" y="320" class="id">E</text>
+  <rect x="64" y="306" width="312" height="112" rx="10" class="box"/>
+  <rect x="76" y="318" width="54" height="20" rx="6" class="dark"/><text x="84" y="332" class="sm">궁궐</text>
+  <text x="76" y="360" class="lab">경복궁 (h3)</text>
+  <text x="76" y="382" class="sm">한 줄 설명 (30자 이내)</text>
+  <text x="76" y="404" class="sm">위키백과에서 보기 ↗</text>
+  <rect x="64" y="428" width="312" height="112" rx="10" class="box"/>
+  <text x="76" y="470" class="lab">창덕궁</text>
+  <rect x="64" y="550" width="312" height="112" rx="10" class="box"/>
+  <text x="76" y="592" class="lab">…</text>
+  <text x="44" y="694" class="id">F</text>
+  <rect x="56" y="680" width="328" height="90" class="box"/>
+  <text x="64" y="704" class="sm">바닥글: 설명은 참고 자료를 직접 줄여 쓴 것,</text>
+  <text x="64" y="722" class="sm">가기 전에 운영 정보 확인 안내</text>
+
+  <!-- 넓은 화면 -->
+  <text x="460" y="34" class="cap">넓은 화면 (폭 768px 이상, 본문 최대 960px)</text>
+  <rect x="460" y="50" width="740" height="560" rx="8" class="frame"/>
+  <rect x="460" y="50" width="740" height="110" class="dark"/>
+  <text x="464" y="70" class="id">B</text>
+  <text x="560" y="98" class="lab">주말 어디갈까 (h1)</text>
+  <text x="560" y="124" class="sm">이번 주말, 어디 갈지 고민될 때</text>
+  <rect x="560" y="172" width="540" height="48" class="box"/><text x="1110" y="200" class="sm">위에 붙음</text>
+  <text x="464" y="196" class="id">C</text>
+  <rect x="572" y="180" width="70" height="32" rx="16" class="on"/><text x="584" y="201" class="sm" style="fill:#fff">✓ 서울</text>
+  <rect x="650" y="180" width="56" height="32" rx="16" class="pill"/><text x="662" y="201" class="sm">부산</text>
+  <rect x="714" y="180" width="56" height="32" rx="16" class="pill"/><text x="726" y="201" class="sm">강릉</text>
+  <rect x="778" y="180" width="120" height="32" rx="16" class="pill"/><text x="788" y="201" class="sm">경상북도 안동시</text>
+  <rect x="906" y="180" width="56" height="32" rx="16" class="pill"/><text x="918" y="201" class="sm">제주</text>
+  <text x="464" y="250" class="id">D</text>
+  <text x="560" y="250" class="lab">서울 여행지 5곳</text>
+  <text x="464" y="290" class="id">E</text>
+  <rect x="560" y="266" width="172" height="130" rx="10" class="box"/><text x="572" y="320" class="lab">카드</text>
+  <rect x="744" y="266" width="172" height="130" rx="10" class="box"/><text x="756" y="320" class="lab">카드</text>
+  <rect x="928" y="266" width="172" height="130" rx="10" class="box"/><text x="940" y="320" class="lab">카드</text>
+  <rect x="560" y="408" width="172" height="130" rx="10" class="box"/><text x="572" y="462" class="lab">카드</text>
+  <rect x="744" y="408" width="172" height="130" rx="10" class="box"/><text x="756" y="462" class="lab">카드</text>
+  <text x="464" y="580" class="id">F</text>
+  <rect x="560" y="556" width="540" height="40" class="box"/><text x="572" y="580" class="sm">바닥글</text>
+
+  <!-- 상태 -->
+  <text x="460" y="650" class="cap">결과 영역(E)의 상태</text>
+  <rect x="460" y="664" width="176" height="110" rx="8" class="box"/>
+  <text x="472" y="690" class="lab">불러오는 중</text><text x="472" y="712" class="sm">"장소를 불러오는 중입니다"</text>
+  <rect x="648" y="664" width="176" height="110" rx="8" class="box"/>
+  <text x="660" y="690" class="lab">빈 지역</text><text x="660" y="712" class="sm">"제주에는 아직 등록된</text><text x="660" y="728" class="sm">곳이 없어요"</text>
+  <rect x="836" y="664" width="176" height="110" rx="8" class="box"/>
+  <text x="848" y="690" class="lab">불러오기 실패</text><text x="848" y="712" class="sm">안내 문장</text>
+  <rect x="848" y="730" width="90" height="30" rx="6" class="pill"/><text x="860" y="750" class="sm">다시 시도</text>
+  <rect x="1024" y="664" width="176" height="110" rx="8" class="box"/>
+  <text x="1036" y="690" class="lab">정상</text><text x="1036" y="712" class="sm">카드 목록</text>
+</svg>
