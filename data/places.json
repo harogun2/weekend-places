@@ -3,6 +3,7 @@
     "서울",
     "부산",
     "강릉",
+    "경상북도 안동시",
     "제주"
   ],
   "places": [
@@ -103,6 +104,41 @@
       "desc": "활기찬 동해안 어항과 시장",
       "kind": "항구",
       "source": "https://ko.wikipedia.org/wiki/%EC%A3%BC%EB%AC%B8%EC%A7%84%ED%95%AD"
+    },
+    {
+      "region": "경상북도 안동시",
+      "name": "하회마을",
+      "desc": "물돌이 강가의 세계유산 전통마을",
+      "kind": "마을",
+      "source": "https://ko.wikipedia.org/wiki/%EC%95%88%EB%8F%99_%ED%95%98%ED%9A%8C%EB%A7%88%EC%9D%84"
+    },
+    {
+      "region": "경상북도 안동시",
+      "name": "도산서원",
+      "desc": "퇴계 이황을 기리는 서원",
+      "kind": "유적",
+      "source": "https://ko.wikipedia.org/wiki/%EB%8F%84%EC%82%B0%EC%84%9C%EC%9B%90"
+    },
+    {
+      "region": "경상북도 안동시",
+      "name": "병산서원",
+      "desc": "낙동강을 마주한 고요한 서원",
+      "kind": "유적",
+      "source": "https://ko.wikipedia.org/wiki/%EB%B3%91%EC%82%B0%EC%84%9C%EC%9B%90"
+    },
+    {
+      "region": "경상북도 안동시",
+      "name": "봉정사",
+      "desc": "오래된 목조 건축이 남은 산사",
+      "kind": "절",
+      "source": "https://ko.wikipedia.org/wiki/%EB%B4%89%EC%A0%95%EC%82%AC"
+    },
+    {
+      "region": "경상북도 안동시",
+      "name": "월영교",
+      "desc": "안동호 위를 걷는 긴 나무다리",
+      "kind": "다리",
+      "source": "https://ko.wikipedia.org/wiki/%EC%9B%94%EC%98%81%EA%B5%90"
     }
   ]
 }
