@@ -70,7 +70,17 @@ function buildGuide() {
   }));
 }
 
+// 음식은 장소가 아니므로 "여기로 가 주세요" 대신 식당에서 쓰는 문장을 보여 준다.
+const ASK = {
+  place: ['Show this to your driver or a local', '여기로 가 주세요.', '"Please take me here."'],
+  food: ['Show this to the restaurant staff', '이거 주세요.', '"This one, please."'],
+};
+
 function showKorean(p) {
+  const [hint, ask, askEn] = ASK[p.kind === 'Food' ? 'food' : 'place'];
+  $('show-ko-hint').textContent = hint;
+  $('show-ko-ask').textContent = ask;
+  $('show-ko-ask-en').textContent = askEn;
   $('show-ko-name').textContent = p.nameKo;
   $('show-ko-en').textContent = p.name;
   $('show-ko').showModal();
