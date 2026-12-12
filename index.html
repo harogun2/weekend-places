@@ -3,18 +3,39 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="지역을 고르면 그 지역의 대표 여행지를 카드로 보여 줍니다.">
+  <meta name="color-scheme" content="light dark">
   <title>주말 어디갈까</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>주말 어디갈까</h1>
-    <p class="lead">이번 주말, 어디 갈지 고민될 때</p>
+  <a class="skip" href="#result-title">본문으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <h1>주말 어디갈까</h1>
+      <p class="lead">이번 주말, 어디 갈지 고민될 때</p>
+    </div>
   </header>
-  <main>
-    <nav id="regions" aria-label="지역 고르기"></nav>
-    <section id="cards" aria-live="polite"></section>
+
+  <nav class="regions" aria-label="지역 고르기">
+    <div class="wrap">
+      <div id="regions" class="region-list"></div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <h2 id="result-title" tabindex="-1" aria-live="polite"></h2>
+    <div id="status" class="status" role="status"></div>
+    <ul id="cards" class="cards"></ul>
   </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>장소 설명은 참고 자료(위키백과)를 읽고 직접 줄여 쓴 것입니다. 가기 전에 운영 시간과 요금을 꼭 확인하세요.</p>
+    </div>
+  </footer>
+
   <script src="app.js"></script>
 </body>
 </html>
