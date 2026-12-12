@@ -7,6 +7,7 @@ K-pop 을 좋아해서 한국에 온 외국인을 위한 영문 주말 여행 �
 - 기획 문서: [상위기획서](docs/상위기획서.md), [워크플로우](docs/워크플로우.md), [화면기획서](docs/화면기획서.md), [와이어프레임](docs/와이어프레임.svg)
 - 데이터: `data/places.json` (레벨 5개, 도시 6개, 장소 29개. 설명과 팬 팁은 위키백과를 읽고 직접 썼습니다)
 - 그림: `art.js` (랜드마크를 SVG 로 직접 그렸습니다)
+- 자동 검사: PR 마다 GitHub Actions(`.github/workflows/check.yml`)가 `scripts/check_data.py` 로 데이터를 검사합니다. 내 컴퓨터에서는 `python3 scripts/check_data.py` 로 똑같이 돌립니다.
 - 내 컴퓨터에서 보기: 이 폴더에서 `python3 -m http.server 8000` 을 실행하고 http://localhost:8000 을 엽니다.
 
 ## 점검 기록 (2026-12-12, 화면기획서 9절)
