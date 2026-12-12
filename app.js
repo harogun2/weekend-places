@@ -1,103 +1,147 @@
-// data/places.json 을 읽어 지역 버튼과 장소 카드를 그린다.
+// Korea Unlocked. data/places.json 을 읽어 레벨 지도, 도시 상세, 레벨 안내를 그린다.
 // 화면 규칙은 docs/화면기획서.md 를 따른다.
-const regionsEl = document.getElementById('regions');
-const titleEl = document.getElementById('result-title');
-const statusEl = document.getElementById('status');
-const cardsEl = document.getElementById('cards');
-const APP_TITLE = '주말 어디갈까';
-
+const $ = id => document.getElementById(id);
+const APP = 'Korea Unlocked';
 let data = null;
+let current = null;
 
-function regionFromHash() {
-  const name = decodeURIComponent(location.hash.slice(1));
-  return data.regions.includes(name) ? name : data.regions[0];
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') e.className = v;
+    else if (k === 'html') e.innerHTML = v;
+    else e.setAttribute(k, v);
+  }
+  for (const k of kids) if (k != null) e.append(k);
+  return e;
 }
 
-function setStatus(text, withRetry = false) {
-  statusEl.textContent = text;
-  if (withRetry) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.textContent = '다시 시도';
+function starsEl(level, big = false) {
+  const s = el('span', { class: 'stars' + (big ? ' big' : ''), role: 'img', 'aria-label': `Difficulty ${level} out of 5` });
+  for (let i = 1; i <= 5; i++) s.append(el('span', { class: i <= level ? 'on' : 'off', 'aria-hidden': 'true' }, i <= level ? '★' : '☆'));
+  return s;
+}
+
+const levelName = n => data.levels.find(l => l.level === n).name;
+const placesOf = id => data.places.filter(p => p.city === id);
+const byLevel = () => [...data.cities].sort((a, b) => a.level - b.level);
+const isCity = h => data.cities.some(c => c.id === h);
+const hashId = () => decodeURIComponent(location.hash.slice(1)).toLowerCase();
+
+function setStatus(box, text, retry = false) {
+  box.textContent = text;
+  if (retry) {
+    const b = el('button', { type: 'button', class: 'retry' }, 'Try again');
     b.addEventListener('click', load);
-    statusEl.append(document.createElement('br'), b);
+    box.append(el('br'), b);
   }
 }
 
-function makeCard(p) {
-  const li = document.createElement('li');
-  li.className = 'card';
-
-  const kind = document.createElement('span');
-  kind.className = 'kind';
-  kind.textContent = p.kind;
-
-  const h3 = document.createElement('h3');
-  h3.textContent = p.name;
-
-  const desc = document.createElement('p');
-  desc.textContent = p.desc;
-
-  const a = document.createElement('a');
-  a.href = p.source;
-  a.target = '_blank';
-  a.rel = 'noopener';
-  a.textContent = '위키백과에서 보기 ↗';
-  a.setAttribute('aria-label', `${p.name} 위키백과에서 보기, 새 창`);
-
-  li.append(kind, h3, desc, a);
-  return li;
+function fillStats() {
+  const nums = [data.cities.length, data.places.length, data.levels.length];
+  const words = ['cities', 'spots', 'levels'];
+  document.querySelector('.hero-stats').replaceChildren(...nums.map((n, i) => el('li', {}, el('b', {}, String(n)), ` ${words[i]}`)));
 }
 
-function render(region) {
-  for (const b of regionsEl.querySelectorAll('button')) {
-    b.setAttribute('aria-pressed', String(b.dataset.region === region));
-  }
-  const places = data.places.filter(p => p.region === region);
-  titleEl.textContent = `${region} 여행지 ${places.length}곳`;
-  document.title = `${region} | ${APP_TITLE}`;
-  cardsEl.replaceChildren(...places.map(makeCard));
-  setStatus(places.length ? '' : `${region}에는 아직 등록된 곳이 없어요. 곧 채울 예정입니다.`);
-}
-
-function choose(region) {
-  const hash = '#' + encodeURIComponent(region);
-  if (location.hash !== hash) history.pushState(null, '', hash);
-  render(region);
-}
-
-function buildButtons() {
-  regionsEl.replaceChildren(...data.regions.map(region => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.textContent = region;
-    b.dataset.region = region;
-    b.setAttribute('aria-pressed', 'false');
-    b.addEventListener('click', () => choose(region));
+function buildLevels() {
+  $('levels').replaceChildren(...byLevel().map(c => {
+    const label = `${c.name}, level ${c.level} of 5, ${levelName(c.level)}. ${c.tagline}`;
+    const b = el('button', { type: 'button', class: 'level-card', 'data-city': c.id, 'aria-pressed': 'false', 'aria-label': label },
+      el('span', { class: 'art', 'aria-hidden': 'true', html: ART[c.landmark]('c-' + c.id) }),
+      el('span', { class: 'body' },
+        el('span', { class: 'lv' }, `LV.${c.level}`),
+        starsEl(c.level),
+        el('span', { class: 'name' }, c.name, el('span', { class: 'ko', lang: 'ko' }, c.nameKo)),
+        el('span', { class: 'tag' }, c.tagline),
+        el('span', { class: 'count' }, `${placesOf(c.id).length} spots`)),
+      el('span', { class: 'picked', 'aria-hidden': 'true' }, '✓ Selected'));
+    b.addEventListener('click', () => choose(c.id, true));
     return b;
   }));
 }
 
+function buildGuide() {
+  $('guide').replaceChildren(...data.levels.map(l => {
+    const where = byLevel().filter(c => c.level === l.level).map(c => c.name).join(', ');
+    return el('tr', {},
+      el('th', { scope: 'row' }, `LV.${l.level}`, el('span', { class: 'lvname' }, l.name)),
+      el('td', {}, starsEl(l.level)),
+      el('td', {}, l.rule, el('span', { class: 'where' }, where)));
+  }));
+}
+
+function showKorean(p) {
+  $('show-ko-name').textContent = p.nameKo;
+  $('show-ko-en').textContent = p.name;
+  $('show-ko').showModal();
+}
+
+function placeCard(p) {
+  const ko = el('button', { type: 'button', class: 'show-btn', 'aria-label': `Show ${p.name} in Korean` }, 'Show in Korean');
+  ko.addEventListener('click', () => showKorean(p));
+  const wiki = el('a', { href: p.source, target: '_blank', rel: 'noopener', 'aria-label': `Read more about ${p.name} on Wikipedia${p.sourceLang ? ' in Korean' : ''}, opens in new tab` },
+    `Wikipedia${p.sourceLang ? ' (Korean)' : ''} ↗`);
+  return el('li', { class: 'place' },
+    el('span', { class: 'kind' }, p.kind),
+    el('h3', {}, p.name),
+    el('p', { class: 'ko', lang: 'ko' }, p.nameKo),
+    el('p', { class: 'desc' }, p.desc),
+    el('p', { class: 'tip' }, el('b', {}, 'Fan tip '), p.tip),
+    el('div', { class: 'actions' }, ko, wiki));
+}
+
+function render(id, scroll) {
+  current = id;
+  const c = data.cities.find(x => x.id === id);
+  for (const b of $('levels').querySelectorAll('.level-card')) b.setAttribute('aria-pressed', String(b.dataset.city === id));
+  $('city').hidden = false;
+  $('city-art').innerHTML = ART[c.landmark]('d-' + c.id);
+  $('city-level').textContent = `Level ${c.level}, ${levelName(c.level)}`;
+  $('city-title').textContent = c.name;
+  $('city-ko').textContent = c.nameKo;
+  $('city-stars').replaceWith(Object.assign(starsEl(c.level, true), { id: 'city-stars' }));
+  $('city-vibe').textContent = c.vibe;
+  $('city-facts').replaceChildren(...[['Getting there', c.there], ['Getting around', c.around], ['English signs', c.english]]
+    .map(([k, v]) => el('div', {}, el('dt', {}, k), el('dd', {}, v))));
+  $('places').replaceChildren(...placesOf(id).map(placeCard));
+  document.title = `${c.name}, Level ${c.level} | ${APP}`;
+  if (scroll) {
+    $('city').scrollIntoView({ block: 'start' });
+    $('city-title').focus({ preventScroll: true });
+  }
+}
+
+function choose(id, scroll) {
+  if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+  render(id, scroll);
+}
+
 async function load() {
-  titleEl.textContent = '';
-  cardsEl.replaceChildren();
-  setStatus('장소를 불러오는 중입니다.');
+  setStatus($('status'), 'Loading the map…');
   try {
     const res = await fetch('data/places.json');
     if (!res.ok) throw new Error(res.status);
     data = await res.json();
-    buildButtons();
-    render(regionFromHash());
+    setStatus($('status'), '');
+    fillStats();
+    buildLevels();
+    buildGuide();
+    const h = hashId();
+    render(isCity(h) ? h : (current || byLevel()[0].id), false);
   } catch (e) {
-    titleEl.textContent = '장소를 불러오지 못했습니다';
     const hint = location.protocol === 'file:'
-      ? ' 파일을 바로 열면 브라우저가 데이터를 막습니다. 미리 보기 서버(예: python3 -m http.server 8000)로 열어 주세요.'
-      : ' 잠시 뒤 다시 시도해 주세요.';
-    setStatus('장소 목록을 읽지 못했어요.' + hint, true);
+      ? ' Browsers block data files opened directly from disk. Run a local server (for example python3 -m http.server 8000) and open it there.'
+      : ' Please try again in a moment.';
+    setStatus($('status'), "We couldn't load the map." + hint, true);
   }
 }
 
-window.addEventListener('popstate', () => { if (data) render(regionFromHash()); });
-window.addEventListener('hashchange', () => { if (data) render(regionFromHash()); });
-
+$('skyline').innerHTML = ART.skyline();
+// 메뉴나 건너뛰기 링크처럼 도시가 아닌 #주소로 갈 때는 고른 도시를 그대로 둔다.
+window.addEventListener('popstate', () => {
+  if (!data) return;
+  const h = hashId();
+  if (isCity(h)) render(h, false);
+  else if (!h) render(byLevel()[0].id, false);
+});
 load();

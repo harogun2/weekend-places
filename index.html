@@ -1,41 +1,126 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="지역을 고르면 그 지역의 대표 여행지를 카드로 보여 줍니다.">
-  <meta name="color-scheme" content="light dark">
-  <title>주말 어디갈까</title>
+  <meta name="description" content="Korea Unlocked: weekend trips for K-pop fans visiting Korea. Every city has a difficulty level, from Level 1 Seoul to Level 5 Ulleungdo.">
+  <meta name="theme-color" content="#0b0b1f">
+  <meta property="og:title" content="Korea Unlocked: Weekend quests for K-pop fans">
+  <meta property="og:description" content="Pick your level, unlock a city, and show the Korean name to your taxi driver.">
+  <title>Korea Unlocked</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b1f'/%3E%3Cpath d='M16 6l3 7h7l-5.6 4.3L22.5 25 16 20.5 9.5 25l2.1-7.7L6 13h7z' fill='%23ffd166'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip" href="#result-title">본문으로 건너뛰기</a>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap">
-      <h1>주말 어디갈까</h1>
-      <p class="lead">이번 주말, 어디 갈지 고민될 때</p>
-    </div>
-  </header>
-
-  <nav class="regions" aria-label="지역 고르기">
-    <div class="wrap">
-      <div id="regions" class="region-list"></div>
+  <nav class="topbar" aria-label="Main">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="Korea Unlocked, back to top">
+        <span class="brand-mark" aria-hidden="true">★</span> Korea <span class="grad">Unlocked</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#levels-title">Levels</a></li>
+        <li><a href="#essentials-title">Essentials</a></li>
+        <li><a href="#guide-title">Star guide</a></li>
+      </ul>
     </div>
   </nav>
 
-  <main class="wrap">
-    <h2 id="result-title" tabindex="-1" aria-live="polite"></h2>
-    <div id="status" class="status" role="status"></div>
-    <ul id="cards" class="cards"></ul>
+  <header class="hero" id="top">
+    <div class="glow" aria-hidden="true"></div>
+    <p class="hangul-deco" lang="ko" aria-hidden="true">안녕하세요</p>
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Weekend quests for K-pop fans</p>
+      <h1>Korea <span class="grad">Unlocked</span></h1>
+      <p class="lead">You came for the music. Stay for the cities. Start in Seoul, then unlock Busan, the East Sea, Jeju, old Korea and a wild island, one level at a time.</p>
+      <div class="hero-actions">
+        <a class="cta" href="#levels-title">Pick your level</a>
+        <a class="cta ghost" href="#essentials-title">Travel essentials</a>
+      </div>
+      <ul class="hero-stats" aria-label="At a glance">
+        <li><b>6</b> cities</li>
+        <li><b>29</b> spots</li>
+        <li><b>5</b> levels</li>
+      </ul>
+    </div>
+    <div class="skyline" id="skyline" aria-hidden="true"></div>
+  </header>
+
+  <div class="band" aria-hidden="true"></div>
+
+  <main id="main" tabindex="-1">
+    <section class="wrap" aria-labelledby="levels-title">
+      <p class="kicker">Step 1</p>
+      <h2 id="levels-title" tabindex="-1">Pick your level</h2>
+      <p class="section-lead">Stars show how hard the trip is for a first-time visitor, not how good the city is.</p>
+      <div id="status" class="status" role="status"></div>
+      <div id="levels" class="level-grid"></div>
+    </section>
+
+    <div class="band" aria-hidden="true"></div>
+
+    <section id="city" class="wrap city" aria-labelledby="city-title" hidden>
+      <p class="kicker">Step 2</p>
+      <div class="city-head">
+        <div id="city-art" class="city-art"></div>
+        <div class="city-info">
+          <p id="city-level" class="city-level"></p>
+          <h2 id="city-title" tabindex="-1" aria-live="polite"></h2>
+          <p id="city-ko" class="city-ko" lang="ko"></p>
+          <div id="city-stars" class="stars big"></div>
+          <p id="city-vibe" class="city-vibe"></p>
+          <dl id="city-facts" class="facts"></dl>
+        </div>
+      </div>
+      <div id="place-status" class="status" role="status"></div>
+      <ul id="places" class="place-grid"></ul>
+    </section>
+
+    <div class="band" aria-hidden="true"></div>
+
+    <section class="wrap" aria-labelledby="essentials-title">
+      <p class="kicker">Before you go</p>
+      <h2 id="essentials-title">Travel essentials</h2>
+      <ul class="essentials">
+        <li><span class="ess-ic" aria-hidden="true">💳</span><h3>T-money card</h3><p>One rechargeable card for subways, buses and many taxis. Buy and top it up at convenience stores.</p></li>
+        <li><span class="ess-ic" aria-hidden="true">🗺️</span><h3>Naver Map or KakaoMap</h3><p>Google Maps gives limited directions in Korea. Local map apps show bus and subway routes, and both have English menus.</p></li>
+        <li><span class="ess-ic" aria-hidden="true">🚄</span><h3>KTX trains</h3><p>Book on the Korail website or app in English. Weekend seats sell out, so book a few days ahead.</p></li>
+        <li><span class="ess-ic" aria-hidden="true">🗣️</span><h3>Show it in Korean</h3><p>Tap "Show in Korean" on any spot to get its name in big Hangul for a taxi driver or someone on the street.</p></li>
+      </ul>
+    </section>
+
+    <div class="band" aria-hidden="true"></div>
+
+    <section class="wrap" aria-labelledby="guide-title">
+      <p class="kicker">How we rate</p>
+      <h2 id="guide-title">Star guide</h2>
+      <div class="table-wrap">
+        <table class="guide">
+          <thead><tr><th scope="col">Level</th><th scope="col">Difficulty</th><th scope="col">What it takes</th></tr></thead>
+          <tbody id="guide"></tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>장소 설명은 참고 자료(위키백과)를 읽고 직접 줄여 쓴 것입니다. 가기 전에 운영 시간과 요금을 꼭 확인하세요.</p>
+      <p>Descriptions and fan tips are written by us after reading Wikipedia. Travel times are approximate, so check the timetable before you go. Landmark illustrations are original drawings.</p>
+      <p class="footer-brand">Korea Unlocked <span lang="ko">안녕하세요</span></p>
     </div>
   </footer>
 
+  <dialog id="show-ko" class="show-ko" aria-labelledby="show-ko-name">
+    <p class="show-ko-hint">Show this to your driver or a local</p>
+    <p id="show-ko-name" class="show-ko-name" lang="ko"></p>
+    <p id="show-ko-en" class="show-ko-en"></p>
+    <p class="show-ko-ask" lang="ko">여기로 가 주세요.</p>
+    <p class="show-ko-ask-en">"Please take me here."</p>
+    <form method="dialog"><button class="cta" type="submit">Close</button></form>
+  </dialog>
+
+  <script src="art.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

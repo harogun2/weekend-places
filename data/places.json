@@ -1,144 +1,369 @@
 {
-  "regions": [
-    "서울",
-    "부산",
-    "강릉",
-    "경상북도 안동시",
-    "제주"
+  "levels": [
+    {
+      "level": 1,
+      "name": "Easy",
+      "rule": "Subway from your hotel. English signs almost everywhere."
+    },
+    {
+      "level": 2,
+      "name": "Smooth",
+      "rule": "2-3 hours by KTX train, then subway around town."
+    },
+    {
+      "level": 3,
+      "name": "Adventurous",
+      "rule": "Train or flight there, then buses or taxis between spots."
+    },
+    {
+      "level": 4,
+      "name": "Explorer",
+      "rule": "Spots are spread out and buses are rare. Check timetables first."
+    },
+    {
+      "level": 5,
+      "name": "Legend",
+      "rule": "A ferry ride that can be cancelled in rough seas. Keep a spare day."
+    }
+  ],
+  "cities": [
+    {
+      "id": "seoul",
+      "name": "Seoul",
+      "nameKo": "서울",
+      "level": 1,
+      "landmark": "tower",
+      "tagline": "Palaces by day, street dance covers by night.",
+      "there": "You are already here",
+      "around": "Subway and buses with a T-money card",
+      "english": "Almost everywhere",
+      "vibe": "Where idols debut, record weekly music shows and meet fans."
+    },
+    {
+      "id": "busan",
+      "name": "Busan",
+      "nameKo": "부산",
+      "level": 2,
+      "landmark": "bridge",
+      "tagline": "Beaches, bridges and a sea of night lights.",
+      "there": "KTX about 2 h 30 min (approx.)",
+      "around": "Subway and city buses",
+      "english": "Good in the subway",
+      "vibe": "Hometown of BTS members Jimin and Jungkook."
+    },
+    {
+      "id": "gangneung",
+      "name": "Gangneung",
+      "nameKo": "강릉",
+      "level": 3,
+      "landmark": "busstop",
+      "tagline": "East Sea sunrises and scenes from K-dramas.",
+      "there": "KTX about 2 h (approx.)",
+      "around": "City buses and taxis",
+      "english": "Some, mainly at the station",
+      "vibe": "Korea's coffee town, with cafes lined up along Anmok Beach."
+    },
+    {
+      "id": "jeju",
+      "name": "Jeju",
+      "nameKo": "제주",
+      "level": 3,
+      "landmark": "hallasan",
+      "tagline": "Volcanic island, tangerines and ocean roads.",
+      "there": "Flight about 1 h 10 min (approx.)",
+      "around": "Rental car or island buses",
+      "english": "Some, mainly at the airport",
+      "vibe": "A favorite backdrop for music videos and photo books."
+    },
+    {
+      "id": "andong",
+      "name": "Andong",
+      "nameKo": "안동",
+      "level": 4,
+      "landmark": "mask",
+      "tagline": "Old Korea: tiled roofs, scholars and mask dances.",
+      "there": "KTX-Eum about 2 h from Cheongnyangni (approx.)",
+      "around": "Infrequent buses and taxis",
+      "english": "Limited. Show the Korean names",
+      "vibe": "See the traditional Korea behind many hanbok-inspired stage outfits."
+    },
+    {
+      "id": "ulleungdo",
+      "name": "Ulleungdo",
+      "nameKo": "울릉도",
+      "level": 5,
+      "landmark": "ferry",
+      "tagline": "Volcanic cliffs, squid boats and wild seas.",
+      "there": "Ferry about 3 h from Pohang or Gangneung (approx.)",
+      "around": "Island buses and taxis",
+      "english": "Limited. Show the Korean names",
+      "vibe": "For fans who have seen it all and want somewhere quiet and wild."
+    }
   ],
   "places": [
     {
-      "region": "서울",
-      "name": "경복궁",
-      "desc": "조선의 법궁, 근정전과 경회루",
-      "kind": "궁궐",
-      "source": "https://ko.wikipedia.org/wiki/%EA%B2%BD%EB%B3%B5%EA%B6%81"
+      "city": "seoul",
+      "name": "Gyeongbokgung Palace",
+      "nameKo": "경복궁",
+      "kind": "Palace",
+      "desc": "The grand royal palace of the Joseon dynasty.",
+      "tip": "Wear a hanbok and get in free.",
+      "source": "https://en.wikipedia.org/wiki/Gyeongbokgung"
     },
     {
-      "region": "서울",
-      "name": "창덕궁",
-      "desc": "후원이 아름다운 세계유산 궁궐",
-      "kind": "궁궐",
-      "source": "https://ko.wikipedia.org/wiki/%EC%B0%BD%EB%8D%95%EA%B6%81"
+      "city": "seoul",
+      "name": "Bukchon Hanok Village",
+      "nameKo": "북촌한옥마을",
+      "kind": "Village",
+      "desc": "Alleys of tiled-roof houses between two palaces.",
+      "tip": "People live here. Keep your voice down.",
+      "source": "https://en.wikipedia.org/wiki/Bukchon_Hanok_Village"
     },
     {
-      "region": "서울",
-      "name": "북한산",
-      "desc": "도심 가까이 있는 바위 산",
-      "kind": "산",
-      "source": "https://ko.wikipedia.org/wiki/%EB%B6%81%ED%95%9C%EC%82%B0"
+      "city": "seoul",
+      "name": "Hongdae",
+      "nameKo": "홍대",
+      "kind": "Neighborhood",
+      "desc": "Young, loud area around Hongik University.",
+      "tip": "Dance crews cover K-pop hits on the street on weekend evenings.",
+      "source": "https://en.wikipedia.org/wiki/Hongdae"
     },
     {
-      "region": "서울",
-      "name": "국립중앙박물관",
-      "desc": "우리 역사 유물을 한자리에",
-      "kind": "박물관",
-      "source": "https://ko.wikipedia.org/wiki/%EA%B5%AD%EB%A6%BD%EC%A4%91%EC%95%99%EB%B0%95%EB%AC%BC%EA%B4%80"
+      "city": "seoul",
+      "name": "N Seoul Tower",
+      "nameKo": "N서울타워",
+      "kind": "Viewpoint",
+      "desc": "Tower on Namsan with views over the city.",
+      "tip": "Couples hang love locks on the fences here.",
+      "source": "https://en.wikipedia.org/wiki/N_Seoul_Tower"
     },
     {
-      "region": "서울",
-      "name": "N서울타워",
-      "desc": "남산 위에서 보는 서울 전경",
-      "kind": "전망대",
-      "source": "https://ko.wikipedia.org/wiki/N%EC%84%9C%EC%9A%B8%ED%83%80%EC%9B%8C"
+      "city": "seoul",
+      "name": "Myeong-dong",
+      "nameKo": "명동",
+      "kind": "Shopping",
+      "desc": "Shopping streets full of K-beauty shops.",
+      "tip": "Street food stalls open in the late afternoon.",
+      "source": "https://en.wikipedia.org/wiki/Myeong-dong"
     },
     {
-      "region": "부산",
-      "name": "해운대해수욕장",
-      "desc": "부산을 대표하는 넓은 백사장",
-      "kind": "바다",
-      "source": "https://ko.wikipedia.org/wiki/%ED%95%B4%EC%9A%B4%EB%8C%80%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5"
+      "city": "seoul",
+      "name": "Seongsu-dong",
+      "nameKo": "성수동",
+      "kind": "Neighborhood",
+      "desc": "Old factories turned into cafes and shops.",
+      "tip": "Brands open pop-up stores here almost every week.",
+      "source": "https://en.wikipedia.org/wiki/Seongsu-dong"
     },
     {
-      "region": "부산",
-      "name": "광안리해수욕장",
-      "desc": "광안대교 야경이 보이는 해변",
-      "kind": "바다",
-      "source": "https://ko.wikipedia.org/wiki/%EA%B4%91%EC%95%88%EB%A6%AC%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5"
+      "city": "busan",
+      "name": "Haeundae Beach",
+      "nameKo": "해운대해수욕장",
+      "kind": "Beach",
+      "desc": "Busan's most famous wide sandy beach.",
+      "tip": "Walk to Dongbaekseom, the small wooded island at the west end.",
+      "source": "https://en.wikipedia.org/wiki/Haeundae_Beach"
     },
     {
-      "region": "부산",
-      "name": "태종대",
-      "desc": "절벽과 등대가 있는 해안 공원",
-      "kind": "공원",
-      "source": "https://ko.wikipedia.org/wiki/%ED%83%9C%EC%A2%85%EB%8C%80"
+      "city": "busan",
+      "name": "Gwangalli Beach",
+      "nameKo": "광안리해수욕장",
+      "kind": "Beach",
+      "desc": "Beach facing the lit-up Gwangan Bridge.",
+      "tip": "Stay after dark for the bridge lights.",
+      "source": "https://en.wikipedia.org/wiki/Gwangalli_Beach"
     },
     {
-      "region": "부산",
-      "name": "감천문화마을",
-      "desc": "산비탈 알록달록한 골목 마을",
-      "kind": "마을",
-      "source": "https://ko.wikipedia.org/wiki/%EA%B0%90%EC%B2%9C%EB%AC%B8%ED%99%94%EB%A7%88%EC%9D%84"
+      "city": "busan",
+      "name": "Gamcheon Culture Village",
+      "nameKo": "감천문화마을",
+      "kind": "Village",
+      "desc": "Colorful houses stacked on a hillside.",
+      "tip": "Wear comfy shoes. The alleys are steep stairs.",
+      "source": "https://en.wikipedia.org/wiki/Gamcheon_Culture_Village"
     },
     {
-      "region": "부산",
-      "name": "국립해양박물관",
-      "desc": "바다와 배 이야기를 담은 곳",
-      "kind": "박물관",
-      "source": "https://ko.wikipedia.org/wiki/%EA%B5%AD%EB%A6%BD%ED%95%B4%EC%96%91%EB%B0%95%EB%AC%BC%EA%B4%80"
+      "city": "busan",
+      "name": "Jagalchi Market",
+      "nameKo": "자갈치시장",
+      "kind": "Market",
+      "desc": "Korea's best-known seafood market.",
+      "tip": "Pick fish downstairs and eat it upstairs.",
+      "source": "https://en.wikipedia.org/wiki/Jagalchi_Market"
     },
     {
-      "region": "강릉",
-      "name": "경포해수욕장",
-      "desc": "경포호와 맞닿은 동해 해변",
-      "kind": "바다",
-      "source": "https://ko.wikipedia.org/wiki/%EA%B2%BD%ED%8F%AC%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5"
+      "city": "busan",
+      "name": "Taejongdae",
+      "nameKo": "태종대",
+      "kind": "Park",
+      "desc": "Cliffs and a lighthouse at the tip of Yeongdo.",
+      "tip": "Ride the Danubi tour train up to the lighthouse.",
+      "source": "https://en.wikipedia.org/wiki/Taejongdae"
     },
     {
-      "region": "강릉",
-      "name": "오죽헌",
-      "desc": "율곡 이이가 태어난 옛집",
-      "kind": "유적",
-      "source": "https://ko.wikipedia.org/wiki/%EC%98%A4%EC%A3%BD%ED%97%8C"
+      "city": "gangneung",
+      "name": "Jumunjin",
+      "nameKo": "주문진",
+      "kind": "Port",
+      "desc": "Busy fishing port and market town.",
+      "tip": "The Hyangho Beach bus stop from BTS's You Never Walk Alone album shoot is nearby.",
+      "source": "https://en.wikipedia.org/wiki/Jumunjin"
     },
     {
-      "region": "강릉",
-      "name": "정동진",
-      "desc": "해돋이로 이름난 바닷가 역",
-      "kind": "바다",
-      "source": "https://ko.wikipedia.org/wiki/%EC%A0%95%EB%8F%99%EC%A7%84"
+      "city": "gangneung",
+      "name": "Jeongdongjin",
+      "nameKo": "정동진",
+      "kind": "Beach",
+      "desc": "Seaside station famous for sunrises.",
+      "tip": "Take an early train and watch the sunrise from the platform.",
+      "source": "https://en.wikipedia.org/wiki/Jeongdongjin"
     },
     {
-      "region": "강릉",
-      "name": "주문진항",
-      "desc": "활기찬 동해안 어항과 시장",
-      "kind": "항구",
-      "source": "https://ko.wikipedia.org/wiki/%EC%A3%BC%EB%AC%B8%EC%A7%84%ED%95%AD"
+      "city": "gangneung",
+      "name": "Ojukheon",
+      "nameKo": "오죽헌",
+      "kind": "Heritage",
+      "desc": "Birthplace of scholar Yi I.",
+      "tip": "Check your 5,000 won bill. This house is on it.",
+      "source": "https://en.wikipedia.org/wiki/Ojukheon"
     },
     {
-      "region": "경상북도 안동시",
-      "name": "하회마을",
-      "desc": "물돌이 강가의 세계유산 전통마을",
-      "kind": "마을",
-      "source": "https://ko.wikipedia.org/wiki/%EC%95%88%EB%8F%99_%ED%95%98%ED%9A%8C%EB%A7%88%EC%9D%84"
+      "city": "gangneung",
+      "name": "Gyeongpo Beach",
+      "nameKo": "경포해수욕장",
+      "kind": "Beach",
+      "desc": "Long beach next to Gyeongpo Lake.",
+      "tip": "Rent a bike and ride around the lake.",
+      "source": "https://ko.wikipedia.org/wiki/%EA%B2%BD%ED%8F%AC%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5",
+      "sourceLang": "Korean"
     },
     {
-      "region": "경상북도 안동시",
-      "name": "도산서원",
-      "desc": "퇴계 이황을 기리는 서원",
-      "kind": "유적",
-      "source": "https://ko.wikipedia.org/wiki/%EB%8F%84%EC%82%B0%EC%84%9C%EC%9B%90"
+      "city": "jeju",
+      "name": "Seongsan Ilchulbong",
+      "nameKo": "성산일출봉",
+      "kind": "Mountain",
+      "desc": "Volcanic crater rising straight out of the sea.",
+      "tip": "Climb early to see the sunrise from the rim.",
+      "source": "https://en.wikipedia.org/wiki/Seongsan_Ilchulbong"
     },
     {
-      "region": "경상북도 안동시",
-      "name": "병산서원",
-      "desc": "낙동강을 마주한 고요한 서원",
-      "kind": "유적",
-      "source": "https://ko.wikipedia.org/wiki/%EB%B3%91%EC%82%B0%EC%84%9C%EC%9B%90"
+      "city": "jeju",
+      "name": "Hallasan",
+      "nameKo": "한라산",
+      "kind": "Mountain",
+      "desc": "South Korea's highest mountain, in the middle of Jeju.",
+      "tip": "Start in the morning. Trails close early in the day.",
+      "source": "https://en.wikipedia.org/wiki/Hallasan"
     },
     {
-      "region": "경상북도 안동시",
-      "name": "봉정사",
-      "desc": "오래된 목조 건축이 남은 산사",
-      "kind": "절",
-      "source": "https://ko.wikipedia.org/wiki/%EB%B4%89%EC%A0%95%EC%82%AC"
+      "city": "jeju",
+      "name": "Manjanggul",
+      "nameKo": "만장굴",
+      "kind": "Cave",
+      "desc": "Huge lava tube you can walk through.",
+      "tip": "Bring a jacket. It stays cool inside even in summer.",
+      "source": "https://en.wikipedia.org/wiki/Manjanggul"
     },
     {
-      "region": "경상북도 안동시",
-      "name": "월영교",
-      "desc": "안동호 위를 걷는 긴 나무다리",
-      "kind": "다리",
-      "source": "https://ko.wikipedia.org/wiki/%EC%9B%94%EC%98%81%EA%B5%90"
+      "city": "jeju",
+      "name": "Udo",
+      "nameKo": "우도",
+      "kind": "Island",
+      "desc": "Small island off Jeju with white sand beaches.",
+      "tip": "Try peanut ice cream, the island's signature treat.",
+      "source": "https://en.wikipedia.org/wiki/Udo_(island)"
+    },
+    {
+      "city": "jeju",
+      "name": "Jeju Olle Trail",
+      "nameKo": "제주올레길",
+      "kind": "Trail",
+      "desc": "Walking routes that circle the whole island.",
+      "tip": "Pick one short section along the coast.",
+      "source": "https://en.wikipedia.org/wiki/Jeju_Olle_Trail"
+    },
+    {
+      "city": "andong",
+      "name": "Hahoe Folk Village",
+      "nameKo": "하회마을",
+      "kind": "Village",
+      "desc": "UNESCO village wrapped by a river bend.",
+      "tip": "Queen Elizabeth II visited in 1999.",
+      "source": "https://en.wikipedia.org/wiki/Hahoe_Folk_Village"
+    },
+    {
+      "city": "andong",
+      "name": "Dosan Seowon",
+      "nameKo": "도산서원",
+      "kind": "Heritage",
+      "desc": "Confucian academy honoring scholar Yi Hwang.",
+      "tip": "The back of the 1,000 won bill shows this place.",
+      "source": "https://en.wikipedia.org/wiki/Dosan_Seowon"
+    },
+    {
+      "city": "andong",
+      "name": "Byeongsan Seowon",
+      "nameKo": "병산서원",
+      "kind": "Heritage",
+      "desc": "Quiet academy facing the Nakdong River.",
+      "tip": "Sit by the long pavilion and look at the river cliffs.",
+      "source": "https://en.wikipedia.org/wiki/Byeongsan_Seowon"
+    },
+    {
+      "city": "andong",
+      "name": "Bongjeongsa",
+      "nameKo": "봉정사",
+      "kind": "Temple",
+      "desc": "Mountain temple with very old wooden halls.",
+      "tip": "Its Geungnakjeon hall is often called Korea's oldest wooden building.",
+      "source": "https://en.wikipedia.org/wiki/Bongjeongsa"
+    },
+    {
+      "city": "andong",
+      "name": "Andong jjimdak",
+      "nameKo": "안동찜닭",
+      "kind": "Food",
+      "desc": "Braised chicken with glass noodles, born here.",
+      "tip": "Share one plate with friends. It is big.",
+      "source": "https://en.wikipedia.org/wiki/Andong_jjimdak"
+    },
+    {
+      "city": "ulleungdo",
+      "name": "Seonginbong",
+      "nameKo": "성인봉",
+      "kind": "Mountain",
+      "desc": "The highest peak on Ulleungdo.",
+      "tip": "Pack water and snacks. Shops are few on the trail.",
+      "source": "https://en.wikipedia.org/wiki/Seonginbong"
+    },
+    {
+      "city": "ulleungdo",
+      "name": "Nari Basin",
+      "nameKo": "나리분지",
+      "kind": "Village",
+      "desc": "Flat green basin inside the island's old volcano.",
+      "tip": "Try the local wild-vegetable bibimbap here.",
+      "source": "https://en.wikipedia.org/wiki/Nari_Basin"
+    },
+    {
+      "city": "ulleungdo",
+      "name": "Bongnae Falls",
+      "nameKo": "봉래폭포",
+      "kind": "Waterfall",
+      "desc": "Three-step waterfall in a cool forest valley.",
+      "tip": "The short walk up passes a natural air-conditioning cave.",
+      "source": "https://ko.wikipedia.org/wiki/%EB%B4%89%EB%9E%98%ED%8F%AD%ED%8F%AC",
+      "sourceLang": "Korean"
+    },
+    {
+      "city": "ulleungdo",
+      "name": "Jeodong Port",
+      "nameKo": "저동항",
+      "kind": "Port",
+      "desc": "Harbor where squid boats light up at night.",
+      "tip": "Walk the breakwater after dark to see the boat lights.",
+      "source": "https://ko.wikipedia.org/wiki/%EC%A0%80%EB%8F%99%ED%95%AD",
+      "sourceLang": "Korean"
     }
   ]
 }
